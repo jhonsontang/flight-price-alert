@@ -11,13 +11,25 @@ trips:
     max_stops: 1           # 0=只要直飞, 1=最多一次转机, 2=最多两次, 不限就删掉
     # target_price: 2500   # 想手动定目标价就去掉 # ;不填则按历史价格自动算
     checked_bags: 1        # 需要托运几件,用于把行李费算进有效价
+    top_n_itineraries: 1
+
+  - name: "布达佩斯 → 西安 东航 往返"
+    from: "BUD"
+    to: "XIY"
+    depart: "2027-05-13"
+    return: "2027-05-28"
+    adults: 1
+    travel_class: "business"
+    airlines: "MU"         # 只看东方航空
+    checked_bags: 1
+    top_n_itineraries: 1
 
 currency: "EUR"
 gl: "nl"                   # Google 地区
 hl: "zh-CN"
 
 # 每次检查最多深入查看几个最便宜的行程(每个行程会多花 1-2 次 API 调用)
-# SerpApi 免费额度 250 次/月:往返 + 2 个行程 ≈ 每次 5 次调用,每天查 1 次 ≈ 150 次/月
+# SerpApi 免费额度 250 次/月:现在两条航线每天共约 7 次调用 ≈ 210 次/月
 top_n_itineraries: 2
 
 # 平台可靠性低于这个分数的报价直接不考虑(0-100,见 sellers.yaml)

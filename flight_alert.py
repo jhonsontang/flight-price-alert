@@ -63,6 +63,8 @@ def trip_params(trip):
         p["type"] = 2
     if trip.get("travel_class"):
         p["travel_class"] = {"economy": 1, "premium": 2, "business": 3, "first": 4}[trip["travel_class"]]
+    if trip.get("airlines"):
+        p["include_airlines"] = trip["airlines"]
     if "max_stops" in trip:
         p["stops"] = {0: 1, 1: 2, 2: 3}.get(trip["max_stops"], 0)
     return p
@@ -96,7 +98,7 @@ def fetch_candidates(api, trip, cfg):
         if insights:
             insights["_origin"] = origin
     out = []
-    for itin in flights[: cfg["top_n_itineraries"]]:
+    for itin in flights[: trip.get("top_n_itineraries", cfg["top_n_itineraries"])]:
         desc = describe(itin)
         token = itin.get("booking_token")
         if not token and itin.get("departure_token"):  # 往返:还要选回程
