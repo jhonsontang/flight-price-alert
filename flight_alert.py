@@ -88,8 +88,15 @@ def fetch_candidates(api, trip, cfg):
     params = trip_params(trip)
     first = api.get(**params)
     insights = first.get("price_insights", {})
+    flights = all_flights(first)
+    # 多个出发机场一起查时 Google 往往不给价格走势:改用最便宜行程的出发机场单独再查一次
+    if not insights.get("price_history") and flights and "," in str(trip["from"]):
+        origin = flights[0]["flights"][0]["departure_airport"]["id"]
+        insights = api.get(**{**params, "departure_id": origin}).get("price_insights", {}) or insights
+        if insights:
+            insights["_origin"] = origin
     out = []
-    for itin in all_flights(first)[: cfg["top_n_itineraries"]]:
+    for itin in flights[: cfg["top_n_itineraries"]]:
         desc = describe(itin)
         token = itin.get("booking_token")
         if not token and itin.get("departure_token"):  # 往返:还要选回程
@@ -274,10 +281,19 @@ def check_trip(trip, candidates, cfg, sellers, state):
     m = market_analysis(insights, s["history"], trip, cfg)
     lvl = {"low": "偏低", "typical": "正常", "high": "偏高"}.get(m["level"], m["level"] or "?")
     rng = m["range"]
-    market = [f"市场:Google 判断当前价格{lvl},常见区间 {rng[0]}–{rng[1]} {cur}",
-              f"历史:{m['n']} 个价格点,均价 {m['avg']},最低 {m['min']},25 分位 {m['p25']}",
-              f"趋势:{m['slope'] * 7:+.0f} {cur}/周,{m['horizon']} 天后预测 ≈ {m['forecast']};距出发 {m['days_left']} 天",
-              f"目标价:{m['target']}" + ("(自动:常见区间下限与历史 25 分位取低者)" if not trip.get("target_price") else "(手动)")]
+    market = []
+    if rng[0]:
+        src = f"(按 {insights['_origin']} 出发)" if insights.get("_origin") else ""
+        market.append(f"市场{src}:Google 判断当前价格{lvl},常见区间 {rng[0]}–{rng[1]} {cur}")
+    else:
+        market.append("市场:Google 没有提供这条航线的价格区间")
+    if m["n"] >= 3:
+        market += [f"历史:{m['n']} 个价格点,均价 {m['avg']},最低 {m['min']},25 分位 {m['p25']}",
+                   f"趋势:{m['slope'] * 7:+.0f} {cur}/周,{m['horizon']} 天后预测 ≈ {m['forecast']};距出发 {m['days_left']} 天"]
+    else:
+        market.append(f"历史:目前只有 {m['n']} 个价格点,正在积累数据,约一周后才有趋势预测;距出发 {m['days_left']} 天")
+    market.append(f"目标价:{m['target']}" + ("(手动)" if trip.get("target_price") else "(自动:常见区间下限与历史 25 分位取低者)")
+                  if m["target"] else "目标价:数据不足,暂未设定")
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")
     if best:
