@@ -101,21 +101,28 @@ def fetch_candidates(api, trip, cfg):
     for itin in flights[: trip.get("top_n_itineraries", cfg["top_n_itineraries"])]:
         desc = describe(itin)
         token = itin.get("booking_token")
+        shown_price = itin.get("price")
         if not token and itin.get("departure_token"):  # 往返:还要选回程
             back = all_flights(api.get(**params, departure_token=itin["departure_token"]))
             if not back:
                 continue
             desc += " | 回程 " + describe(back[0])
             token = back[0].get("booking_token")
+            shown_price = back[0].get("price", shown_price)
         if not token:
             continue
-        book = api.get(**params, booking_token=token)
-        out.append((desc, book.get("booking_options", []), insights))
+        opts = api.get(**params, booking_token=token).get("booking_options", [])
+        if not opts and shown_price:  # Google 没列出订票渠道时,先用搜索结果显示的价格记录
+            opts = [{"together": {"book_with": "Google 显示价(未列出订票渠道)", "price": shown_price,
+                                  "_unlisted": True}}]
+        out.append((desc, opts, insights))
     return out
 
 
 # ---------- 评分 ----------
-def seller_score(name, is_airline, sellers):
+def seller_score(name, is_airline, sellers, unlisted=False):
+    if unlisted:
+        return 70, "需去航司官网核实"
     if is_airline:
         return sellers["airline_direct_score"], "航司官网直订"
     low = (name or "").lower()
@@ -146,7 +153,7 @@ def evaluate(options, trip, cfg, sellers):
         price = t.get("price")
         if price is None:
             continue
-        score, group = seller_score(t.get("book_with"), t.get("airline"), sellers)
+        score, group = seller_score(t.get("book_with"), t.get("airline"), sellers, t.get("_unlisted"))
         ext = [e.lower() for e in t.get("extensions", [])]
         bags, bags_known = bag_cost(t.get("baggage_prices") or opt.get("baggage_prices"), trip.get("checked_bags", 0), legs)
         flags = []
