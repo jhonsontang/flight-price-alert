@@ -112,6 +112,8 @@ def fetch_candidates(api, trip, cfg):
         if not token:
             continue
         opts = api.get(**params, booking_token=token).get("booking_options", [])
+        if not shown_price:
+            print(f"[{trip['name']}] Google 找到行程但没有显示价格:{desc}")
         if not opts and shown_price:  # Google 没列出订票渠道时,先用搜索结果显示的价格记录
             opts = [{"together": {"book_with": "Google 显示价(未列出订票渠道)", "price": shown_price,
                                   "_unlisted": True}}]
@@ -313,6 +315,11 @@ def check_trip(trip, candidates, cfg, sellers, state):
     verdict, reasons, alert = advice(best["price"], m) if best else ("没有可靠报价", [], False)
     if best and prev and best["effective"] <= prev * (1 - cfg["drop_alert_pct"] / 100):
         reasons.append(f"有效价比本地记录最低 {prev} 又降了 {100 - best['effective'] / prev * 100:.0f}%")
+        alert = True
+    if not best:
+        s["no_price"] = True
+    elif s.pop("no_price", False):
+        reasons.append("这条航线之前查不到价格，现在有报价了")
         alert = True
     if best and (prev is None or best["effective"] < prev):
         s["best_effective"] = best["effective"]
