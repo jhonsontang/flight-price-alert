@@ -1,0 +1,35 @@
+name: flight-alert
+on:
+  schedule:
+    - cron: "0 6 * * *"   # 每天 UTC 6:00(阿姆斯特丹冬令时 7:00)
+  workflow_dispatch:        # 也可以在 GitHub 页面手动点运行
+    inputs:
+      test_notify:
+        description: "只发一条测试推送"
+        type: boolean
+        default: false
+permissions:
+  contents: write          # 用来把 state.json(历史最低价)存回仓库
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests pyyaml
+      - if: ${{ inputs.test_notify }}
+        run: python flight_alert.py --test-notify
+      - if: ${{ !inputs.test_notify }}
+        run: python flight_alert.py
+        env:
+          SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+      - name: 保存价格历史
+        if: ${{ !inputs.test_notify }}
+        run: |
+          git config user.name "flight-alert-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state.json && git commit -m "update price history" && git push || echo "无变化"

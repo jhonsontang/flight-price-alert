@@ -1,0 +1,39 @@
+# 订票平台可靠性评分(0-100),可以按自己的经验改
+# 打分依据:谁实际出票和承担售后、退款速度、能否联系到真人客服、加价/隐藏费用投诉、
+#          是否签署欧盟 14 天退款承诺(2023: eDreams ODIGEO、Etraveli、Kiwi.com;2025: Expedia、lastminute.com)
+# Trustpilot 参考(2026 年 10-11 月):Gotogate 2.5、Mytrip 2.9、Kiwi.com 4.0
+#   注意 Trustpilot 分数容易被下单后自动邀评拉高,只作为参考之一
+# 匹配规则:seller 名字(不分大小写)包含 patterns 中任一字符串即命中,从上到下第一个命中生效
+
+airline_direct_score: 95   # Google 标记为航司官网直售的报价一律用这个分
+
+sellers:
+  - name: "大型 OTA(Expedia 系 / Booking.com / Trip.com)"
+    patterns: ["expedia", "booking.com", "trip.com", "ctrip", "orbitz", "travelocity", "hotels.com"]
+    score: 75
+    note: "规模大、客服渠道多;但退改仍需经过平台,航班变动时比直订慢"
+
+  - name: "lastminute 系"
+    patterns: ["lastminute", "volagratis", "rumbo", "bravofly"]
+    score: 60
+    note: "签了欧盟退款承诺;投诉集中在附加费用"
+
+  - name: "Kiwi.com"
+    patterns: ["kiwi"]
+    score: 55
+    note: "常是最低价,但大量是自行转机(多张票拼接),售后主要靠聊天机器人,退款慢的投诉多"
+
+  - name: "eDreams ODIGEO 系"
+    patterns: ["edreams", "opodo", "go voyages", "govoyages", "travellink"]
+    score: 45
+    note: "显示价常需 Prime 会员才拿得到,不续订会被自动扣费;改签费高"
+
+  - name: "Etraveli 系(Mytrip / Gotogate 等)"
+    patterns: ["mytrip", "gotogate", "flightnetwork", "supersaver", "seat24", "trip.ru", "flygvaruhuset", "budjet"]
+    score: 40
+    note: "Trustpilot 2.5-2.9;退款延迟、联系不到人、结账时加价、高额改名/改期费投诉多"
+
+  - name: "其他小型代理 / 未知平台"
+    patterns: [""]   # 兜底,匹配所有
+    score: 35
+    note: "信息不足,默认低分;要用的话先查 Trustpilot 和公司注册地"

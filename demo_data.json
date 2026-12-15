@@ -1,0 +1,208 @@
+{
+ "_note": "虚构的样例数据,只用来演示评分逻辑,不是真实报价",
+ "price_insights": {
+  "lowest_price": 2310,
+  "price_level": "low",
+  "typical_price_range": [
+   2350,
+   3400
+  ],
+  "price_history": [
+   [
+    1792154727,
+    2600
+   ],
+   [
+    1792327527,
+    2615
+   ],
+   [
+    1792500327,
+    2627
+   ],
+   [
+    1792673127,
+    2632
+   ],
+   [
+    1792845927,
+    2628
+   ],
+   [
+    1793018727,
+    2615
+   ],
+   [
+    1793191527,
+    2593
+   ],
+   [
+    1793364327,
+    2564
+   ],
+   [
+    1793537127,
+    2532
+   ],
+   [
+    1793709927,
+    2501
+   ],
+   [
+    1793882727,
+    2475
+   ],
+   [
+    1794055527,
+    2455
+   ],
+   [
+    1794228327,
+    2444
+   ],
+   [
+    1794401127,
+    2443
+   ],
+   [
+    1794573927,
+    2450
+   ],
+   [
+    1794746727,
+    2463
+   ],
+   [
+    1794919527,
+    2479
+   ],
+   [
+    1795092327,
+    2494
+   ],
+   [
+    1795265127,
+    2504
+   ],
+   [
+    1795437927,
+    2506
+   ],
+   [
+    1795610727,
+    2286
+   ],
+   [
+    1795783527,
+    2298
+   ],
+   [
+    1795956327,
+    2310
+   ],
+   [
+    1796129127,
+    2322
+   ],
+   [
+    1796301927,
+    2334
+   ],
+   [
+    1796474727,
+    2346
+   ],
+   [
+    1796647527,
+    2358
+   ],
+   [
+    1796820327,
+    2370
+   ],
+   [
+    1796993127,
+    2382
+   ],
+   [
+    1797165927,
+    2394
+   ]
+  ]
+ },
+ "itineraries": [
+  {
+   "desc": "BUD → IST → XIY(Turkish Airlines,13:05,14.8h) | 回程 XIY → IST → BUD(Turkish Airlines,06:20,15.6h)",
+   "booking_options": [
+    {
+     "together": {
+      "book_with": "Gotogate",
+      "price": 2190,
+      "option_title": "Business",
+      "extensions": [
+       "No refunds"
+      ],
+      "baggage_prices": [
+       "2 free checked bags"
+      ]
+     }
+    },
+    {
+     "together": {
+      "book_with": "Turkish Airlines",
+      "airline": true,
+      "price": 2310,
+      "option_title": "Business Saver",
+      "extensions": [
+       "Change fee"
+      ],
+      "baggage_prices": [
+       "2 free checked bags"
+      ]
+     }
+    },
+    {
+     "together": {
+      "book_with": "Trip.com",
+      "price": 2265,
+      "option_title": "Business",
+      "extensions": [],
+      "baggage_prices": [
+       "2 checked bags included"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "desc": "AMS → PEK → XIY(Air China,12:00,14.1h) | 回程 XIY → PEK → AMS(Air China,08:15,15.0h)",
+   "booking_options": [
+    {
+     "together": {
+      "book_with": "Mytrip",
+      "price": 2240,
+      "option_title": "Business",
+      "extensions": [],
+      "baggage_prices": [
+       "2 free checked bags"
+      ]
+     }
+    },
+    {
+     "together": {
+      "book_with": "Air China",
+      "airline": true,
+      "price": 2395,
+      "option_title": "Business Discount",
+      "extensions": [
+       "No refunds"
+      ],
+      "baggage_prices": [
+       "2 free checked bags"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

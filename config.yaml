@@ -1,0 +1,47 @@
+# 机票价格提醒配置 —— 改这里就行
+
+trips:
+  - name: "AMS/BRU/BUD → 西安 往返"
+    from: "AMS,BRU,BUD"    # 阿姆斯特丹、布鲁塞尔、布达佩斯,任一出发
+    to: "XIY"              # 西安咸阳
+    depart: "2027-05-13"
+    return: "2027-05-28"   # 单程就删掉这一行
+    adults: 1
+    travel_class: "business"   # economy / premium / business / first
+    max_stops: 1           # 0=只要直飞, 1=最多一次转机, 2=最多两次, 不限就删掉
+    # target_price: 2500   # 想手动定目标价就去掉 # ;不填则按历史价格自动算
+    checked_bags: 1        # 需要托运几件,用于把行李费算进有效价
+
+currency: "EUR"
+gl: "nl"                   # Google 地区
+hl: "zh-CN"
+
+# 每次检查最多深入查看几个最便宜的行程(每个行程会多花 1-2 次 API 调用)
+# SerpApi 免费额度 250 次/月:往返 + 2 个行程 ≈ 每次 5 次调用,每天查 1 次 ≈ 150 次/月
+top_n_itineraries: 2
+
+# 平台可靠性低于这个分数的报价直接不考虑(0-100,见 sellers.yaml)
+min_seller_score: 50
+
+# 风险折价:有效价 = 票价 + 预计行李费 + 票价 × (100-平台分)/100 × risk_weight
+# 0.3 的含义:一个 50 分的平台,报价 500 欧会被当作 575 欧来比较
+risk_weight: 0.3
+
+# 每张不可退票额外加的“政策折价”(欧元),设 0 则不关心退改
+non_refundable_penalty: 0
+# 分开出票(self-transfer / 两张票)额外加价,转机误了没人管
+separate_tickets_penalty: 60
+
+# 自动目标价和趋势预测
+auto_target:
+  percentile: 25       # 目标价 = min(Google 常见区间下限, 历史价格的第 25 百分位)
+  trend_days: 21       # 用最近多少天的价格算涨跌趋势
+  forecast_days: 14    # 预测多少天后的价格
+
+# 除了低于 target_price,价格比历史最低再低多少百分比也提醒
+drop_alert_pct: 5
+
+notify:
+  method: "ntfy"           # stdout / ntfy / email
+  ntfy_topic: "flight-xiy-1336674d1d89"           # 选 ntfy 时填一个难猜的 topic 名,手机装 ntfy App 订阅同名 topic
+  email_to: ""             # 选 email 时填;SMTP 账号密码放环境变量 SMTP_HOST/SMTP_USER/SMTP_PASS
