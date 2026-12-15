@@ -37,6 +37,7 @@ auto_target:
   percentile: 25       # 目标价 = min(Google 常见区间下限, 历史价格的第 25 百分位)
   trend_days: 21       # 用最近多少天的价格算涨跌趋势
   forecast_days: 14    # 预测多少天后的价格
+  min_points: 7        # 至少有多少个历史价格点才开始自动定目标价(之前只记录不提醒)
 
 # 除了低于 target_price,价格比历史最低再低多少百分比也提醒
 drop_alert_pct: 5

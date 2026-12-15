@@ -221,7 +221,8 @@ def market_analysis(insights, own_history, trip, cfg):
     a = cfg.get("auto_target", {})
     pct = a.get("percentile", 25) / 100
 
-    hist_p = percentile(prices, pct)
+    enough = len(prices) >= a.get("min_points", 7)   # 数据太少时不自动定目标价,避免误报
+    hist_p = percentile(prices, pct) if enough else None
     candidates = [x for x in (rng[0], hist_p) if x]
     auto = min(candidates) if candidates else None
     target = trip.get("target_price") or auto   # 手动目标价优先
@@ -236,7 +237,7 @@ def market_analysis(insights, own_history, trip, cfg):
             "avg": round(avg) if avg else None, "min": round(min(prices)) if prices else None,
             "p25": round(percentile(prices, 0.25)) if prices else None, "slope": sl,
             "forecast": round(prices[-1] + sl * horizon) if prices else None, "horizon": horizon,
-            "n": len(prices), "range": rng, "level": insights.get("price_level"), "days_left": round(days_left)}
+            "n": len(prices), "enough": enough, "range": rng, "level": insights.get("price_level"), "days_left": round(days_left)}
 
 
 def advice(price, m):
@@ -245,10 +246,10 @@ def advice(price, m):
     if m["target"] and price <= m["target"]:
         reasons.append(f"低于目标价 {m['target']}")
         alert = True
-    if m["avg"] and m["slope"] > 0 and price <= m["avg"]:
+    if m["enough"] and m["avg"] and m["slope"] > 0 and price <= m["avg"]:
         reasons.append(f"低于均价 {m['avg']} 且价格在上涨(约 +{m['slope'] * 7:.0f}/周)")
         alert = True
-    if m["min"] and price <= m["min"]:
+    if m["enough"] and m["min"] and price <= m["min"]:
         reasons.append(f"追平/低于有记录以来最低 {m["min"]}")
         alert = True
     if alert:
@@ -287,11 +288,11 @@ def check_trip(trip, candidates, cfg, sellers, state):
         market.append(f"市场{src}:Google 判断当前价格{lvl},常见区间 {rng[0]}–{rng[1]} {cur}")
     else:
         market.append("市场:Google 没有提供这条航线的价格区间")
-    if m["n"] >= 3:
+    if m["enough"]:
         market += [f"历史:{m['n']} 个价格点,均价 {m['avg']},最低 {m['min']},25 分位 {m['p25']}",
                    f"趋势:{m['slope'] * 7:+.0f} {cur}/周,{m['horizon']} 天后预测 ≈ {m['forecast']};距出发 {m['days_left']} 天"]
     else:
-        market.append(f"历史:目前只有 {m['n']} 个价格点,正在积累数据,约一周后才有趋势预测;距出发 {m['days_left']} 天")
+        market.append(f"历史:目前只有 {m['n']} 个价格点,正在积累数据,攒够 7 个后才自动定目标价和预测趋势;距出发 {m['days_left']} 天")
     market.append(f"目标价:{m['target']}" + ("(手动)" if trip.get("target_price") else "(自动:常见区间下限与历史 25 分位取低者)")
                   if m["target"] else "目标价:数据不足,暂未设定")
 
