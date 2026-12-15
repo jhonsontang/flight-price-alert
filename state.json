@@ -1,0 +1,13 @@
+{
+  "AMS/BRU/BUD → 西安 往返": {
+    "best_effective": 2095,
+    "history": [
+      {
+        "t": "2026-12-15 13:38",
+        "effective": 2095,
+        "price": 2064,
+        "seller": "Hainan"
+      }
+    ]
+  }
+}
