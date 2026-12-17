@@ -30,6 +30,7 @@
   },
   "布达佩斯 → 西安 东航 往返": {
     "best_effective": null,
-    "history": []
+    "history": [],
+    "no_price": true
   }
 }
