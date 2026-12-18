@@ -26,11 +26,18 @@
         "price": 2064,
         "seller": "Hainan"
       }
-    ]
+    ],
+    "no_price": true
   },
   "布达佩斯 → 西安 东航 往返": {
-    "best_effective": null,
-    "history": [],
-    "no_price": true
+    "best_effective": 1939,
+    "history": [
+      {
+        "t": "2026-12-18 11:46",
+        "effective": 1939,
+        "price": 1804,
+        "seller": "Booking.com"
+      }
+    ]
   }
 }
