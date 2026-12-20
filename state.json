@@ -32,7 +32,8 @@
         "price": 1808,
         "seller": "Booking.com"
       }
-    ]
+    ],
+    "no_price": true
   },
   "布达佩斯 → 西安 东航 往返": {
     "best_effective": 1939,
@@ -47,6 +48,12 @@
         "t": "2026-12-19 11:14",
         "effective": 1970,
         "price": 1833,
+        "seller": "Booking.com"
+      },
+      {
+        "t": "2026-12-20 11:23",
+        "effective": 1945,
+        "price": 1809,
         "seller": "Booking.com"
       }
     ]
