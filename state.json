@@ -1,6 +1,6 @@
 {
   "AMS/BRU/BUD → 西安 往返": {
-    "best_effective": 1702,
+    "best_effective": 1701,
     "history": [
       {
         "t": "2026-12-15 13:38",
@@ -85,6 +85,12 @@
         "effective": 1702,
         "price": 1583,
         "seller": "Booking.com"
+      },
+      {
+        "t": "2026-12-30 13:25",
+        "effective": 1701,
+        "price": 1582,
+        "seller": "Booking.com"
       }
     ]
   },
@@ -161,6 +167,12 @@
         "t": "2026-12-29 14:14",
         "effective": 2596,
         "price": 2415,
+        "seller": "Booking.com"
+      },
+      {
+        "t": "2026-12-30 13:25",
+        "effective": 1926,
+        "price": 1792,
         "seller": "Booking.com"
       }
     ]
