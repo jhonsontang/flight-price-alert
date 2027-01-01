@@ -97,6 +97,12 @@
         "effective": 1704,
         "price": 1585,
         "seller": "Booking.com"
+      },
+      {
+        "t": "2027-01-01 14:11",
+        "effective": 1709,
+        "price": 1590,
+        "seller": "Booking.com"
       }
     ]
   },
@@ -185,6 +191,12 @@
         "t": "2026-12-31 13:40",
         "effective": 1920,
         "price": 1786,
+        "seller": "Booking.com"
+      },
+      {
+        "t": "2027-01-01 14:11",
+        "effective": 1925,
+        "price": 1791,
         "seller": "Booking.com"
       }
     ]
